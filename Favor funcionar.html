@@ -1,0 +1,106 @@
+# Tentativa-num37
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consulta CEP</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0px 5px 15px rgba(0,0,0,0.3);
+            text-align: center;
+            width: 350px;
+        }
+
+        h1 {
+            color: #2a5298;
+        }
+
+        input {
+            width: 80%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 2px solid #2a5298;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        button {
+            background-color: #2a5298;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #1e3c72;
+        }
+
+        #resultado {
+            margin-top: 20px;
+            font-size: 16px;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Consulta CEP</h1>
+
+        <input type="text" id="cep" placeholder="Digite o CEP">
+
+        <br>
+
+        <button onclick="buscarCEP()">
+            Pesquisar
+        </button>
+
+        <p id="resultado">
+            Digite um CEP para consultar.
+        </p>
+    </div>
+
+    <script>
+        async function buscarCEP() {
+            let cep = document.getElementById("cep").value;
+            let resultado = document.getElementById("resultado");
+
+            try {
+                let resposta = await fetch(`https://viacep.com.br/ws/${cep}/json/`);
+                let dados = await resposta.json();
+
+                if (dados.erro) {
+                    resultado.innerHTML = "CEP não encontrado.";
+                } else {
+                    resultado.innerHTML =
+                        `<strong>Logradouro:</strong> ${dados.logradouro}<br>
+                         <strong>Bairro:</strong> ${dados.bairro}<br>
+                         <strong>Cidade:</strong> ${dados.localidade}<br>
+                         <strong>Estado:</strong> ${dados.uf}`;
+                }
+            } catch (erro) {
+                resultado.innerHTML = "Erro ao consultar o CEP.";
+            }
+        }
+    </script>
+
+</body>
+</html>
